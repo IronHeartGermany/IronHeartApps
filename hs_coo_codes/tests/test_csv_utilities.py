@@ -8,7 +8,7 @@ import pytest
 
 from hs_coo_codes import coo_codes
 from hs_coo_codes import csv_utilities
-from hs_coo_codes.hs_codes import HSCodes
+from hs_coo_codes.hs_codes import ProductCategory
 
 
 def test_short_header():
@@ -213,20 +213,22 @@ def test_row_length_does_not_match_header():
 # One real title per rule for products without an SKU, taken from the inventory export.
 # Titles are passed as they appear in Shopify; the test lowercases them like create_row_with_codes.
 TITLE_CASES = [
-    ("Rats Get Fat T-Shirt Grey", HSCodes.COTTON_T_SHIRT),
-    ("Trophy - Box Logo OD LS Tee Gun Black", HSCodes.COTTON_KNITTED_PULLOVER),
-    ("Trophy - Machine Age Flannel Shirt Olive", HSCodes.COTTON_SHIRT_FLANNEL),
-    ("Trophy - Coke Stripe Pants 11 Oz Natural", HSCodes.COTTON_TROUSERS),
-    ("Trophy - Dirt Denim Coverall 14,5 Oz", HSCodes.COTTON_JACKET_BLUE_DENIM),
-    ("Trophy - Watchman Cap Black", HSCodes.COTTON_HAT_KNITTED),
-    ("Trophy - 15th Anniversary 1605 Jeans 14,5 Oz Standard Dirt Denim", HSCodes.JEANS_BLUE_DENIM),
-    ("Trophy - 47 Civilian Trousers Khaki", HSCodes.COTTON_TROUSERS),
+    ("Rats Get Fat T-Shirt Grey", ProductCategory.COTTON_T_SHIRT),
+    ("Trophy - Box Logo OD LS Tee Gun Black", ProductCategory.COTTON_KNITTED_PULLOVER),
+    ("Trophy - Machine Age Flannel Shirt Olive", ProductCategory.COTTON_SHIRT_FLANNEL),
+    ("Trophy - Coke Stripe Pants 11 Oz Natural", ProductCategory.COTTON_TROUSERS),
+    ("Trophy - Dirt Denim Coverall 14,5 Oz", ProductCategory.COTTON_JACKET_BLUE_DENIM),
+    ("Trophy - Watchman Cap Black", ProductCategory.COTTON_HAT_KNITTED),
+    ("Trophy - 15th Anniversary 1605 Jeans 14,5 Oz Standard Dirt Denim",
+     ProductCategory.JEANS_BLUE_DENIM),
+    ("Trophy - 47 Civilian Trousers Khaki", ProductCategory.COTTON_TROUSERS),
     ("PE-SKULL-POISON-RING-BLACK - Peanuts & Co SKULL POISON Ring - Silver/ Zirconia Black (Kopie)",
-     HSCodes.SILVER_JEWELRY),
+     ProductCategory.SILVER_JEWELRY),
     ("HTC-EAGLE-BELT-BLK - Hollywood Trading Co. Eagle Belt w/ turquoise stones - Black",
-     HSCodes.LEATHER_BELT),
-    ("IH-XXX-DD - Double Duck Type I Jacket - Indigo", HSCodes.COTTON_JACKET_OTHER),
-    ("IHSH-XXX-IND - 16oz Vintage Selvedge Denim CPO Shirt - Indigo", HSCodes.COTTON_SHIRT_DENIM),
+     ProductCategory.LEATHER_BELT),
+    ("IH-XXX-DD - Double Duck Type I Jacket - Indigo", ProductCategory.COTTON_JACKET_OTHER),
+    ("IHSH-XXX-IND - 16oz Vintage Selvedge Denim CPO Shirt - Indigo",
+     ProductCategory.COTTON_SHIRT_DENIM),
 ]
 
 

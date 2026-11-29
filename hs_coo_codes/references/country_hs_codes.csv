@@ -1,0 +1,110 @@
+category,description,US,GB,CH,NO,CA,AU,notes
+JEANS_BLUE_DENIM,"Jeans, blue denim (indigo warp, white weft)",6203424511,6203423100,62034200,62034209,6203420041,6203420002,
+JEANS_BLACK_DENIM,"Jeans, indigo denim overdyed black (Mad Black, Indigo Overdyed Black)",6203424518,6203423100,62034200,62034209,6203420041,6203420002,"Woven as indigo warp on white weft, then piece-dyed black: classified as denim (GB 'of denim', CA 'denim'). Duty is the same as the non-denim line in GB and CA, only the statistical suffix differs"
+JEANS_NOT_DENIM,"Jeans, not tariff denim (Indigo/Indigo, Black/Black, Superblack, Indigo/Black, white twill, duck, pique)",6203424518,6203423500,62034200,62034209,6203420061,6203420002,"Not denim: warp and weft the same colour, or weft darker than warp, or not a denim weave. US 6203424518, not blue denim 6203424511. AU 6203420002 'jeans' covers 5-pocket jeans of any cotton fabric, which is why these differ from COTTON_TROUSERS (AU 6203420017)"
+COTTON_TROUSERS,"Other trousers (chinos, baker, cargo), cotton",6203424518,6203423500,62034200,62034209,6203420061,6203420017,
+COTTON_TROUSERS_CORDUROY,"Trousers, cotton corduroy",6203424506,6203423300,62034200,62034209,6203420061,6203420017,
+SYNTHETIC_WOVEN_TROUSERS,"Trousers, nylon / polyester (woven)",6203439011,6203431900,62034300,62034309,6203430010,6203430027,
+COTTON_SHORTS,"Shorts, cotton (woven)",6203424551,6203429000,62034200,62034201,6203420081,6203420023,
+COTTON_OVERALLS_DENIM,"Bib overalls, cotton denim (indigo warp, white weft)",6203422510,6203425900,62034200,62034209,6203420010,6203420025,CA: 6203420010 is for denim bib overalls
+COTTON_OVERALLS_NOT_DENIM,"Bib overalls, cotton, not tariff denim (Wabash: warp and weft the same colour)",6203422510,6203425900,62034200,62034209,6203420010,6203420025,"CA: 6203420010, the only overalls suffix ('Bib and brace overalls, of denim'); there is no other overalls suffix and the trousers suffixes do not fit. Duty is set by tariff item 6203.42.00 (17%, Free from Japan), the suffix is statistical only"
+COTTON_SHIRT_FLANNEL,"Cotton shirt, flannel",6205202047,6205200090,62052000,62052000,6205200010,6205200010,"CA: 6205200010, all IH woven shirts have a tailored collar and are treated as 85% or more cotton (otherwise 6205200090). AU: 6205200010 is not business/formal or industrial (6205200054 / 6205200009)"
+COTTON_SHIRT_CHAMBRAY,"Cotton shirt, chambray",6205202051,6205200090,62052000,62052000,6205200010,6205200010,"CA: 6205200010, all IH woven shirts have a tailored collar and are treated as 85% or more cotton (otherwise 6205200090). AU: 6205200010 is not business/formal or industrial (6205200054 / 6205200009)"
+COTTON_SHIRT_DENIM,"Cotton shirt, denim",6205202051,6205200090,62052000,62052000,6205200010,6205200010,"CA: 6205200010, all IH woven shirts have a tailored collar and are treated as 85% or more cotton (otherwise 6205200090). AU: 6205200010 is not business/formal or industrial (6205200054 / 6205200009)"
+COTTON_SHIRT_MULTI_COLOR,"Cotton shirt, yarns of different colours",6205202051,6205200090,62052000,62052000,6205200010,6205200010,"CA: 6205200010, all IH woven shirts have a tailored collar and are treated as 85% or more cotton (otherwise 6205200090). AU: 6205200010 is not business/formal or industrial (6205200054 / 6205200009)"
+COTTON_SHIRT_SINGLE_COLOR,"Cotton shirt, single colour",6205202067,6205200090,62052000,62052000,6205200010,6205200010,"CA: 6205200010, all IH woven shirts have a tailored collar and are treated as 85% or more cotton (otherwise 6205200090). AU: 6205200010 is not business/formal or industrial (6205200054 / 6205200009)"
+COTTON_SHIRT_CORDUROY,"Cotton shirt, corduroy",6205202036,6205200090,62052000,62052000,6205200010,6205200010,"CA: 6205200010, all IH woven shirts have a tailored collar and are treated as 85% or more cotton (otherwise 6205200090). AU: 6205200010 is not business/formal or industrial (6205200054 / 6205200009)"
+WOOL_SHIRT,Wool shirt,6205900710,6205908010,62059000,62059000,6205901000,6205900070,
+SYNTHETIC_SWIMSHORTS,"Swim shorts, polyester",6211111010,6211110000,62111100,62111100,6211110000,6211110015,
+COTTON_WOVEN_BOXERS,"Boxer shorts, cotton (woven)",6207110000,6207110000,62071100,62071100,6207110000,6207110029,
+COTTON_JACKET_BLUE_DENIM,"Cotton jacket, blue denim",6201308031,6201301099,62013000,62013000,6201309000,6201300003,"GB: 6201301099, 1 kg or less for all sizes (over 1 kg is 6201309099, same duty: 12%, 0% from Japan)"
+COTTON_JACKET_OTHER,"Cotton jacket, other",6201308051,6201301099,62013000,62013000,6201309000,6201300003,"GB: 6201301099, 1 kg or less for all sizes (over 1 kg is 6201309099, same duty: 12%, 0% from Japan)"
+COTTON_JACKET_CORDUROY,"Cotton jacket, corduroy",6201308021,6201301099,62013000,62013000,6201309000,6201300003,"GB: 6201301099, 1 kg or less for all sizes (over 1 kg is 6201309099, same duty: 12%, 0% from Japan)"
+COTTON_JACKET_WATER_RESISTANT,"Cotton jacket, water resistant",6201307000,6201301099,62013000,62013000,6201309000,6201300003,"GB: 6201301099, 1 kg or less for all sizes (over 1 kg is 6201309099, same duty: 12%, 0% from Japan)"
+COTTON_PARKA_WATER_RESISTANT,"Parka, cotton shell laminated with a waterproof membrane (PrimaLoft eVent Mountain Parka)",6201307000,6201301011,62013000,62013000,6201309000,6201300003,"Shell 60% cotton / 40% nylon, so of cotton. US: water resistant from the eVent laminate; not recreational performance outerwear because the seams are not sealed (6201304000 if they were, same 6.2%). GB: parkas, 1 kg or less for all sizes (over 1 kg is 6201309011, same duty: 12%, 0% from Japan)"
+WOOL_JACKET,Wool jacket,6201204011,6201200091,62012000,62012000,6201200000,6201200002,
+WOOL_OVERCOAT,Wool overcoat,6201201110,6201200019,62012000,62012000,6201200000,6201200002,
+SYNTHETIC_JACKET,Nylon / polyester jacket,6201407511,6201401090,62014000,62014000,6201409021,6201400004,"GB: 6201401090, 1 kg or less for all sizes (over 1 kg is 6201409090, same duty: 12%, 0% from Japan). CA: wind-jacket and similar (waist length, not a ski jacket) of nylon: coach jackets, L-2B, windbreakers, rider's jackets (Cordura is nylon). Polyester 6201409022 and other 6201409029 have the same duty: 17%, Free from Japan"
+SYNTHETIC_PARKA,"Parka, nylon (PrimaLoft Street Parka)",6201407511,6201401011,62014000,62014000,6201409011,6201400004,"Shell 100% nylon Supplex with a water resistant finish: a finish is not a rubber or plastics application, so not water resistant in the US (6201407511, 27.7%). GB: parkas, 1 kg or less for all sizes (over 1 kg is 6201409011, same duty). CA: anorak/parka of nylon"
+SYNTHETIC_PERFORMANCE_JACKET_WATER_RESISTANT,"Performance jacket, nylon / polyester, water resistant",6201404500,6201401090,62014000,62014000,6201409011,6201400004,"GB: 6201401090, 1 kg or less for all sizes (over 1 kg is 6201409090, same duty: 12%, 0% from Japan). CA: anorak/ski-jacket of nylon; no rule uses this category yet. Other fibre 6201409019, wind-jacket nylon 6201409021, polyester 6201409022. Same duty for all CA choices: 17%, Free from Japan"
+SYNTHETIC_PERFORMANCE_JACKET_NOT_WATER_RESISTANT,"Performance jacket, nylon / polyester, not water resistant",6201405011,6201401090,62014000,62014000,6201409011,6201400004,"GB: 6201401090, 1 kg or less for all sizes (over 1 kg is 6201409090, same duty: 12%, 0% from Japan). CA: anorak/ski-jacket of nylon; no rule uses this category yet. Other fibre 6201409019, wind-jacket nylon 6201409021, polyester 6201409022. Same duty for all CA choices: 17%, Free from Japan"
+COTTON_PERFORMANCE_JACKET_WATER_RESISTANT,"Performance jacket, cotton, water resistant",6201304000,6201301099,62013000,62013000,6201309000,6201300003,"GB: 6201301099, 1 kg or less for all sizes (over 1 kg is 6201309099, same duty: 12%, 0% from Japan)"
+COTTON_PERFORMANCE_JACKET_OTHER,"Performance jacket, cotton, other",6201305051,6201301099,62013000,62013000,6201309000,6201300003,"GB: 6201301099, 1 kg or less for all sizes (over 1 kg is 6201309099, same duty: 12%, 0% from Japan)"
+SYNTHETIC_PERFORMANCE_JACKET_DOWN,"Performance jacket, nylon / polyester, down",6201402500,6201401090,62014000,62014000,6201409011,6201400004,"GB: 6201401090, 1 kg or less for all sizes (over 1 kg is 6201409090, same duty: 12%, 0% from Japan). CA: anorak/ski-jacket of nylon; no rule uses this category yet. Other fibre 6201409019, wind-jacket nylon 6201409021, polyester 6201409022. Same duty for all CA choices: 17%, Free from Japan"
+COTTON_PERFORMANCE_JACKET_DOWN,"Performance jacket, cotton, down",6201303000,6201301099,62013000,62013000,6201309000,6201300003,"GB: 6201301099, 1 kg or less for all sizes (over 1 kg is 6201309099, same duty: 12%, 0% from Japan)"
+SHEEP_JACKET,Jacket lined with real sheepskin / mouton,4303100060,4303109000,43031000,43031004,4303109030,4303100019,CA: a leather (not textile) outer shell is 4303102000
+COTTON_VEST,"Vest, cotton, unpadded",6211329070,6211329000,62113200,62113200,6211320090,6211329052,
+COTTON_VEST_LINED,"Vest, cotton, lined, with front zipper and pockets (N1 deck vest)",6201308051,6211329000,62113200,62113200,6211320090,6211329052,"US: sleeveless jacket of heading 6201 (CBP H300624: lining, pockets, zipper, worn over other clothing for protection against the weather), 9.4% instead of 8.1% for vests. Padded sleeveless jackets 6201308010 have the same duty; a pile lining is not wadding. Other countries: vest codes kept, the Explanatory Notes only name padded waistcoats"
+SYNTHETIC_VEST_UNPADDED,"Vest, nylon / polyester, unpadded",6211339054,6211339000,62113300,62113300,6211330090,6211339004,
+SYNTHETIC_VEST_PADDED,"Padded vest, nylon / polyester",6201406020,6201401090,62014000,62014000,6201409021,6201400004,"GB: 6201401090, a vest weighs under 1 kg. CA: similar article of nylon (PrimaLoft quilted vest). Polyester 6201409022 and other 6201409029 have the same duty: 17%, Free from Japan"
+SYNTHETIC_KNITTED_TROUSERS,"Trousers, nylon / polyester (knitted)",6103431520,6103430000,61034300,61034300,6103430012,6103430032,CA: brushed or fleeced trousers are 6103430011
+SYNTHETIC_UNDERWEAR,"Underpants / boxer briefs, man-made fibres (knitted)",6107120010,6107120000,61071200,61071200,6107120090,6107120031,CA: 6107120090 is for modal (BN3TH); polyester is 6107120010
+COTTON_SWEATPANTS,"Sweatpants, cotton (knitted)",6103421020,6103420000,61034200,61034200,6103420010,6103420011,
+COTTON_SHORTS_KNITTED,"Shorts, cotton (knitted, incl. sweat shorts)",6103421050,6103420000,61034200,61034200,6103420010,6103420015,
+COTTON_KNITTED_PULLOVER,Cotton knitted pullover / long-sleeve tee,6110202069,6110209100,61102000,61102000,6110200091,6110200057,"CA: 6110200091 is not brushed and without spandex; brushed or fleeced 6110200011, containing spandex 6110200021"
+SYNTHETIC_SHIRT,"Knitted shirt, nylon / polyester",6105202010,6105201000,61052000,61052000,6105200010,6105200004,"CA: with tailored collar, of polyesters (micro fleece CPO shirt). Other polyester 6105200030, other man-made fibres 6105200090, same duty: 18%, Free from Japan"
+COTTON_T_SHIRT,Cotton T-shirt,6109100012,6109100010,61091000,61091000,6109100012,6109100005,
+COTTON_T_SHIRT_WHITE,"Cotton T-shirt, plain all-white",6109100004,6109100010,61091000,61091000,6109100011,6109100005,
+COTTON_SWEATSHIRT,Cotton sweatshirt / hoodie,6110202041,6110209100,61102000,61102000,6110200011,6110200050,"CA: brushed or fleeced, men's; IH loopwheel sweats have a fleece lining and the other brands' hoodies and crew sweats are fleece-backed. Not brushed would be 6110200091, with spandex 6110200021, same duty: 18%, Free from Japan"
+WOOL_SWEATER_COARSE_KNIT,"Wool knitted jumper, coarse knit",6110110015,,61101100,61101100,6110119050,6110110040,"GB: blank, no rule uses this category yet. Jerseys and pullovers of at least 50% wool weighing 600 g or more are 6110111000 (10%), others 6110113000 (12%), 0% from Japan; full-zip sweaters are not pullovers"
+WOOL_SWEATER_FINE_KNIT_FULL_ZIP,"Wool knitted sweater, fine knit, full zip (Dehen moto-sweater, moto-hoodie)",6110110070,6110113000,61101100,61101100,6110119050,6110110040,"GB: other men's (12%, 0% from Japan). A full-zip garment is not a jersey or pullover, so the 600 g pullover line does not apply at any weight"
+WOOL_PULLOVER_FINE_KNIT_HEAVY,"Wool knitted pullover, fine knit, 600 g or more (Dehen 1/4 zip moto-jersey)",6110110070,6110111000,61101100,61101100,6110119050,6110110040,"GB: jerseys and pullovers of at least 50% wool weighing 600 g or more per article (10%, 0% from Japan): 100% worsted wool and heavy in all sizes. Lighter pullovers are 6110113000 (12%)"
+COTTON_CAP,"Cotton cap (woven, peaked)",6505002060,6505003000,65050000,65050000,6505004000,6505009044,
+SYNTHETIC_CAP,"Polyester / nylon cap (woven, peaked)",6505008090,6505003000,65050000,65050000,6505004000,6505009044,
+COTTON_HAT_KNITTED,Cotton beanie (knitted),6505001540,6505009090,65050000,65050000,6505004000,6505009044,
+WOOL_HAT_KNITTED,Wool hat (knitted),6505003090,6505009090,65050000,65050000,6505004000,6505009044,
+WOOL_HAT_OTHER,"Wool cap (not knitted, peaked)",6505004090,6505003000,65050000,65050000,6505004000,6505009044,GB: 6505003000 is a peaked cap; other wool hats are 6505009090
+COTTON_SOCKS,Cotton socks,6115959000,6115950000,61159500,61159590,6115950010,6115951052,"NO: 61159590 'other' for all socks, 10.7%. Socks made elastic with elastomer yarn or rubber thread would be 61159510 at 5.9%, but the elastic type is not known, so 'other' never underpays"
+WOOL_SOCKS,Wool socks,6115940000,6115940000,61159400,61159490,6115940000,6115941061,"NO: 61159490 'other' for all socks, 10.7%. Socks made elastic with elastomer yarn or rubber thread would be 61159410 at 5.9%, but the elastic type is not known, so 'other' never underpays"
+SYNTHETIC_BLEND_SOCKS,Synthetic-blend socks,6115969020,6115969900,61159600,61159690,6115960010,6115961054,"NO: 61159690 'other' for all socks, 10.7%. Socks made elastic with elastomer yarn or rubber thread would be 61159610 at 5.9%, but the elastic type is not known, so 'other' never underpays"
+ENGINEER_BOOTS_WELT,"Leather engineer boots, welted (pull-on)",6403913040,6403919600,64039100,64039100,6403910010,6403910007,"GB: 6403919600 covers part of the calf (engineer boots). CA: 6403910010, all boots treated as work footwear"
+WORK_BOOTS_WELT,"Leather work boots, welted, lace-up",6403913010,6403911690,64039100,64039100,6403910010,6403910007,GB: 6403911690 covers the ankle but no part of the calf
+ENGINEER_OR_CASUAL_BOOTS_NON_WELT,"Leather engineer or casual boots, not welted",6403916075,6403919600,64039100,64039100,6403910010,6403910007,"GB: covers part of the calf (engineer boots); ankle-only boots would be 6403911690, same duty: 8%, 0% from Japan. CA: 6403910010, all boots treated as work footwear"
+ATHLETIC_SNEAKERS_TEXTILE,"Sneakers, athletic type, textile upper",6404119020,6404110000,64041100,64041100,6404119990,6404119002,
+NON_ATHLETIC_SNEAKERS,"Sneakers, non-athletic, textile upper",6404199030,6404199000,64041900,64041900,6404199091,6404199059,
+LEATHER_SHOELACES,Leather laces,4205002000,4205009000,42050000,42050000,4205000000,4205009006,
+COTTON_SHOELACES,"Textile shoelaces, cotton",6307905010,6307909899,63079000,63079080,6307909300,6307909908,
+OTHER_SHOELACES,"Textile shoelaces, other fibres",6307905020,6307909899,63079000,63079080,6307909990,6307909908,
+LEATHER_JACKET,Leather jacket,4203104030,4203100000,42031000,42031001,4203100051,4203100001,
+LEATHER_SHIRT,Leather shirt / vest,4203104085,4203100000,42031000,42031004,4203100090,4203100002,
+LEATHER_BELT,Leather belt,4203300000,4203300090,42033000,42033000,4203300000,4203300035,
+LEATHER_CLOTHING_ACCESSORIES,Leather clothing accessories,4203406000,4203400090,42034000,42034000,4203400000,4203409037,AU: wrist straps are 4203401036
+LEATHER_ARTICLES,Other leather articles (keyrings etc.),4205008000,4205009000,42050000,42050000,4205000000,4205009006,
+SYNTHETIC_DOCUMENT_CASE,"Document case / briefcase, nylon or polyester",4202128130,4202129190,42021200,42021202,4202121000,4202121046,
+COTTON_HANDBAG,"Handbag, cotton (canvas / denim)",4202224500,4202229090,42022200,42022200,4202221000,4202220014,
+SYNTHETIC_HANDBAG,"Handbag, nylon or polyester",4202228100,4202229090,42022200,42022200,4202221000,4202220014,
+SYNTHETIC_BACKPACK,"Backpack, nylon or polyester",4202923120,4202929190,42029200,42029201,4202922090,4202929041,AU: 4202929041 is under 30 L (Porter daypacks); 30 L or more is 4202929040
+SYNTHETIC_MESSENGER_OR_BRIEFCASE,"Messenger bag / briefcase, nylon or polyester",4202128130,4202129190,42021200,42021202,4202121000,4202121046,
+SYNTHETIC_TRAVEL_BAG,"Travel / shoulder bag, nylon or polyester",4202923131,4202929190,42029200,42029209,4202929000,4202929042,
+COTTON_TOTE_BAG,"Cotton bag (denim or canvas tote, waist bag)",4202921500,4202929890,42029200,42029209,4202929000,4202929042,"GB: other bags, not travelling bags (2%, 0% from Japan, same as travelling bags)"
+COTTON_TRAVEL_BAG,"Cotton travel bag (denim duffle, holdall)",4202921500,4202929190,42029200,42029209,4202929000,4202929042,"US: travel, sports and similar bags of cotton, same as totes. GB: travelling-bags (2%, 0% from Japan)"
+LEATHER_WAIST_BAG,Leather waist bag / belt bag,4202919030,4202918090,42029100,42029109,4202919000,4202919022,
+LEATHER_SLING_BAG,Leather shoulder / sling bag,4202919030,4202918090,42029100,42029109,4202919000,4202919022,
+COTTON_POUCH,"Personal effects pouch, cotton",4202324000,4202329090,42023200,42023200,4202321090,4202329019,
+LEATHER_WALLET,Leather wallet,4202316000,4202310090,42023100,42023100,4202310010,4202311016,
+SYNTHETIC_WALLET,Nylon wallet,4202329300,4202329090,42023200,42023200,4202321010,4202321018,
+BRASS_KEY_HOOK,Brass key hook,7419805050,7419809098,74198000,74198000,7419809090,7419809013,
+KEY_RING,Key ring (brass),7419805050,7419809098,74198000,74198000,7419809090,7419809013,
+BRASS_CHAIN,Brass wallet chain,7419801700,7419809098,74198000,74198000,7419809090,7419809013,
+SILVER_JEWELRY,Silver jewellery,7113115000,7113110000,71131100,71131100,7113119090,7113110011,
+BRASS_JEWELRY,Brass jewellery,7117199000,7117190090,71171900,71171900,7117199000,7117190029,
+COTTON_BANDANA_HANDKERCHIEF,Cotton bandana (no side over 60 cm),6213201000,6213200090,62132000,62132000,6213200000,6213200057,
+COTTON_BANDANA_SCARF,Cotton bandana / scarf (side over 60 cm),6214900010,6214900019,62149000,62149000,6214900000,6214900028,
+WOVEN_PATCH_COTTON,"Patch, woven cotton",5807102010,5807101000,58071000,58071001,5807100000,5807100044,"GB/NO: with a woven inscription or motif; plain woven patches are GB 5807109000, NO 58071009"
+WOVEN_PATCH_SYNTHETIC,"Patch, woven polyester",5807102020,5807101000,58071000,58071001,5807100000,5807100044,"GB/NO: with a woven inscription or motif; plain woven patches are GB 5807109000, NO 58071009"
+EMBROIDERED_PATCH_COTTON_OVER_200G,"Patch, embroidered cotton (over 200 g/m2)",5810910010,5810911090,58109100,58109100,5810910000,5810910030,"GB: 5810911090 if valued over GBP 14/kg net (check the invoice value per kg), otherwise 5810919090"
+EMBROIDERED_PATCH_COTTON_UNDER_200G,"Patch, embroidered cotton (200 g/m2 or less)",5810910020,5810911090,58109100,58109100,5810910000,5810910030,"GB: 5810911090 if valued over GBP 14/kg net (check the invoice value per kg), otherwise 5810919090"
+EMBROIDERED_PATCH_SYNTHETIC,"Patch, embroidered polyester",5810921000,5810921090,58109200,58109200,5810920000,5810920031,"GB: 5810921090 if valued over GBP 14/kg net (check the invoice value per kg), otherwise 5810929090"
+PORCELAIN_MUG,China mug,6911104500,6911100090,69111000,69111000,6911109090,6911100036,
+LEATHER_POLISH_OR_CREAM,Shoe / leather polish or cream,3405100000,3405100000,34051000,34051000,3405109000,3405100029,
+LEATHER_OIL,Leather oil / conditioning preparation (no petroleum oil),3403915000,3403910000,34039100,34039100,3403919000,3403919035,AU: other (liquid): Wesco Bee Oil and Leather Amore are both liquids. Solid or semi-solid would be 3403911034; both are $0.142 per kg or litre
+WOOL_BLANKET,Wool blanket (woven),6301200010,6301209090,63012000,63012000,6301200000,6301200002,
+COTTON_TOWEL_SMALL,"Cotton towel (terry), small: 25 x 125 cm",6302600020,6302600090,63026000,63026000,6302600090,6302600028,"CA: other, not a bath towel. AU: other towels not exceeding 38 cm in width. Same duty for all CA (17%, Free from Japan) and AU (5%) choices"
+COTTON_TOWEL_LARGE,"Cotton towel (terry), large: 80 x 172 cm",6302600020,6302600090,63026000,63026000,6302600010,6302600031,"CA: towels and sheets, bath. AU: other towels exceeding 75 cm in width. Same duty for all CA (17%, Free from Japan) and AU (5%) choices"
+COTTON_APRON,"Apron, cotton (unisex, classified as women's)",6211421092,6211421000,62114200,62114200,6211420000,6211420023,
+SYNTHETIC_MUFFLER,"Scarf / muffler, synthetic",6214300000,6214300090,62143000,62143000,6214309000,6214300026,
+OTHER_TEXTILES,Denim keychain / other textile articles,6307909891,6307909899,63079000,63079080,6307909300,6307909908,CA: 6307909300 is for cotton; other fibres 6307909990
+CONSUMER_MAGAZINE,Magazine / periodical (printed),4902902060,4902900000,49029000,49029009,4902900090,4902900019,
+PURE_HORSE_OIL,"Horse oil, pure (leather care)",1506000000,1506000000,15060099,15060099,1506000000,1506000011,
+BRASS_LIGHTER,Pocket lighter (brass),9613808000,9613800000,96138000,96138000,9613809000,9613809082,
+STEEL_CHAIN,Steel wallet chain,7326908688,7326909890,73269000,73269000,7326909090,7326909060,

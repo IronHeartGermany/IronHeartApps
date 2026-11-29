@@ -11,6 +11,7 @@ lint = "ruff check ."
 create-codes = "python -m hs_coo_codes.create_codes"
 validate-inventory = "python -m hs_coo_codes.validate_inventory"
 compare-inventory = "python -m hs_coo_codes.compare_inventory"
+export-country-codes = "python -m hs_coo_codes.export_country_codes"
 
 [dependencies]
 python = "3.12.*"

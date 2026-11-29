@@ -12,7 +12,8 @@ from .coo_codes import (COOCodes,
                         COO_CODES_SINGAPORE,
                         COO_CODES_USA)
 
-from .hs_codes import HSCodes
+from .hs_codes import ProductCategory
+from .country_codes import get_us_hts_code
 
 from .columns import header_map, InventoryColumns, Field
 
@@ -101,14 +102,14 @@ def create_row_with_codes(row_number: int, row: list[str]) -> list[str] | None:
 
     if not sku:
         # Handle products without an SKU
-        us_hts_code = get_hs_from_title(title)
+        category = get_hs_from_title(title)
 
         coo_code = get_coo_from_sku(title.split("-", 1)[0], False)
         if coo_code is None:
             coo_code = get_coo_from_title(title.split(" ", 1)[0].strip())
     else:
         # Handle products with an SKU
-        us_hts_code = get_hs_from_sku_and_title(sku, title)
+        category = get_hs_from_sku_and_title(sku, title)
         coo_code = get_coo_from_sku(sku.split("-", 1)[0])
 
     if coo_code is None:
@@ -116,10 +117,11 @@ def create_row_with_codes(row_number: int, row: list[str]) -> list[str] | None:
                       row_number, sku, title)
         return None
 
-    if us_hts_code is None:
+    if category is None:
         logging.error("Generated US HTS Code of None for row %d (sku=%s, title=%s)",
                       row_number, sku, title)
         return None
+    us_hts_code = get_us_hts_code(category)
     hs_code = us_hts_code[:6] if len(us_hts_code) >= 6 else us_hts_code
 
     # Check if existing codes do not match current codes
@@ -175,38 +177,38 @@ def get_coo_from_title(title: str) -> str | None:
     return None
 
 
-def get_hs_from_title(title: str) -> None | str:
+def get_hs_from_title(title: str) -> None | ProductCategory:
     """Get the US HTS Codes from the Title"""
     if all(word in title for word in ("rats", "t-shirt")):
-        return HSCodes.COTTON_T_SHIRT
+        return ProductCategory.COTTON_T_SHIRT
     if all(word in title for word in ("trophy", "ls tee")):
-        return HSCodes.COTTON_KNITTED_PULLOVER
+        return ProductCategory.COTTON_KNITTED_PULLOVER
     if all(word in title for word in ("trophy", "flannel")):
-        return HSCodes.COTTON_SHIRT_FLANNEL
+        return ProductCategory.COTTON_SHIRT_FLANNEL
     if all(word in title for word in ("trophy", "coke stripe pants")):
-        return HSCodes.COTTON_TROUSERS
+        return ProductCategory.COTTON_TROUSERS
     if all(word in title for word in ("trophy", "coverall")):
-        return HSCodes.COTTON_JACKET_BLUE_DENIM
+        return ProductCategory.COTTON_JACKET_BLUE_DENIM
     if all(word in title for word in ("trophy", "watchman cap")):
-        return HSCodes.COTTON_HAT_KNITTED
+        return ProductCategory.COTTON_HAT_KNITTED
     if all(word in title for word in ("trophy", "jeans")):
-        return HSCodes.JEANS_BLUE_DENIM
+        return ProductCategory.JEANS_BLUE_DENIM
     if all(word in title for word in ("trophy", "civilian trousers")):
-        return HSCodes.COTTON_TROUSERS
+        return ProductCategory.COTTON_TROUSERS
     if all(word in title for word in ("peanuts", "ring", "silver")):
-        return HSCodes.SILVER_JEWELRY
+        return ProductCategory.SILVER_JEWELRY
     if all(word in title for word in ("hollywood trading", "belt")):
-        return HSCodes.LEATHER_BELT
+        return ProductCategory.LEATHER_BELT
     if all(word in title for word in ("ih-xxx-dd", "duck", "jacket")):
-        return HSCodes.COTTON_JACKET_OTHER
+        return ProductCategory.COTTON_JACKET_OTHER
     if all(word in title for word in ("ihsh-xxx-ind", "denim", "cpo")):
-        return HSCodes.COTTON_SHIRT_DENIM
+        return ProductCategory.COTTON_SHIRT_DENIM
 
     logging.error("Could not map title '%s' to HS Code", title)
     return None
 
 
-def get_hs_from_sku_and_title(sku: str, title: str) -> None | str:
+def get_hs_from_sku_and_title(sku: str, title: str) -> None | ProductCategory:
     """Get the US HTS Codes from the SKU and Title"""
     # Iron Heart
     hs_code = get_hs_code_for_ih(sku, title)
