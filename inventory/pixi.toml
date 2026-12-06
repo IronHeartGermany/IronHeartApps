@@ -1,0 +1,18 @@
+[workspace]
+channels = ["conda-forge"]
+name = "inventory"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+test = "python -m pytest"
+lint = "ruff check ."
+validate-inventory = "python -m inventory.validate_inventory"
+
+[dependencies]
+python = "3.12.*"
+click = ">=8.5.0,<9"
+pytest = ">=8,<10"
+
+[pypi-dependencies]
+inventory = { path = ".", editable = true }
