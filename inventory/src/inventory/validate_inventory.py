@@ -78,7 +78,7 @@ def validate_inventory(input_file: str, output_file: str) -> bool:
             ) as f_output
         ):
             temporary_path = Path(f_output.name)
-            reader = csv.reader(f_input)
+            reader = csv.reader(f_input, strict=True)
             writer = csv.writer(f_output)
 
             # Get header.  An exception indicates it's empty.
