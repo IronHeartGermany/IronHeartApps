@@ -26,14 +26,15 @@ The following sanity check is performed
 
 import csv
 import logging
+import os
 from pathlib import Path
 import sys
 import tempfile
 
+import click
+
 from .columns import inventory_header_map, InventoryColumns
 from . import csv_utilities
-
-import click
 
 @click.command()
 @click.option('--input-file',
@@ -92,32 +93,56 @@ def validate_inventory(input_file: str, output_file: str) -> bool:
                 logging.error("Header validation failed")
                 return False
 
-            logging.info("----> here")
+            output_header = [inventory_header_map[InventoryColumns.TITLE],
+                             inventory_header_map[InventoryColumns.OPTION1_VALUE],
+                             inventory_header_map[InventoryColumns.SKU],
+                             inventory_header_map[InventoryColumns.UNAVAILABLE],
+                             inventory_header_map[InventoryColumns.COMMITTED],
+                             inventory_header_map[InventoryColumns.AVAILABLE],
+                             inventory_header_map[InventoryColumns.ON_HAND_CURRENT],
+                             "Reason"]
+            writer.writerow(output_header)
 
-###########
+            for row_number, row in enumerate(reader, start=2):
+                if not csv_utilities.validate_row(row_number, len(header), row):
+                    logging.error("Row validation failed for row %d", row_number)
+                    return False
 
-        #     # Read and write the header
-        #     header_row = next(reader)
-        #     writer.writerow(csv_utilities.create_header(header_row))
+                if row[InventoryColumns.LOCATION] != 'Hamburg Store IH Germany':
+                    continue
 
-        #     # Parse each line of the input
-        #     for row_number, row in enumerate(reader, start=2):
-        #         new_row = csv_utilities.create_row_with_codes(row_number, row)
-        #         if new_row is None:
-        #             logging.error("Adding codes failed")
-        #             return False
-        #         writer.writerow(new_row)
+                if row[InventoryColumns.AVAILABLE] == 'not stocked':
+                    continue
 
-        # #
+                unavailable = int(row[InventoryColumns.UNAVAILABLE])
+                committed = int(row[InventoryColumns.COMMITTED])
+                available = int(row[InventoryColumns.AVAILABLE])
+                on_hand = int(row[InventoryColumns.ON_HAND_CURRENT])
 
-        # # Compare input and output files
-        # if not compare_inventory(input_file, temporary_path):
-        #     logging.error("Comparison of input file (%s) and output file (%s) failed",
-        #                   input_file, output_file)
-        #     return False
+                reason = None
+                if committed != 0:
+                    reason = "Committed not 0"
+                elif available < 0:
+                    reason = "Available negative"
+                elif on_hand != available + committed + unavailable:
+                    reason = "On Hand incorrect"
+                else:
+                    continue
 
-        # # Move the temporary file to the output file
-        # os.replace(temporary_path, output_path)
+
+                if reason is not None:
+                    output_row = [row[InventoryColumns.TITLE],
+                                  row[InventoryColumns.OPTION1_VALUE],
+                                  row[InventoryColumns.SKU],
+                                  row[InventoryColumns.UNAVAILABLE],
+                                  row[InventoryColumns.COMMITTED],
+                                  row[InventoryColumns.AVAILABLE],
+                                  row[InventoryColumns.ON_HAND_CURRENT],
+                                  reason]
+                    writer.writerow(output_row)
+
+        # Move the temporary file to the output file
+        os.replace(temporary_path, output_path)
 
         return True
 
