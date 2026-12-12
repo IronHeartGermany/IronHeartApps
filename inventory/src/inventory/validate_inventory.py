@@ -3,7 +3,7 @@ Validate the inventory file.
 
 Run after the inventory is complete and CoHub has updated the shopify inventory.
 
-Shopify has three quantity fields
+Shopify has four quantity fields
   - Committed: Claimed by unfulfilled orders or reserved in draft orders
   - Available: Ready to be sold at sales location
   - Unavailable: Damaged or held back
@@ -60,7 +60,7 @@ def validate_inventory(input_file: str, output_file: str) -> bool:
         logging.error("Input and output files identical: %s", input_file)
         return False
 
-   # Read the input CSV and write the output CSV
+    # Read the input CSV and write the output CSV
     output_path = Path(output_file)
     temporary_path = None
     try:
@@ -81,7 +81,7 @@ def validate_inventory(input_file: str, output_file: str) -> bool:
             reader = csv.reader(f_input)
             writer = csv.writer(f_output)
 
-           # Get header.  An exception indicates it's empty.
+            # Get header.  An exception indicates it's empty.
             try:
                 header = next(reader)
             except StopIteration as e:
@@ -103,6 +103,7 @@ def validate_inventory(input_file: str, output_file: str) -> bool:
                              "Reason"]
             writer.writerow(output_header)
 
+            num_failure_rows = 0
             for row_number, row in enumerate(reader, start=2):
                 if not csv_utilities.validate_row(row_number, len(header), row):
                     logging.error("Row validation failed for row %d", row_number)
@@ -114,23 +115,24 @@ def validate_inventory(input_file: str, output_file: str) -> bool:
                 if row[InventoryColumns.AVAILABLE] == 'not stocked':
                     continue
 
-                unavailable = int(row[InventoryColumns.UNAVAILABLE])
-                committed = int(row[InventoryColumns.COMMITTED])
-                available = int(row[InventoryColumns.AVAILABLE])
-                on_hand = int(row[InventoryColumns.ON_HAND_CURRENT])
-
-                reason = None
-                if committed != 0:
-                    reason = "Committed not 0"
-                elif available < 0:
-                    reason = "Available negative"
-                elif on_hand != available + committed + unavailable:
-                    reason = "On Hand incorrect"
+                reasons = []
+                try:
+                    unavailable = int(row[InventoryColumns.UNAVAILABLE])
+                    committed = int(row[InventoryColumns.COMMITTED])
+                    available = int(row[InventoryColumns.AVAILABLE])
+                    on_hand = int(row[InventoryColumns.ON_HAND_CURRENT])
+                except ValueError as e:
+                    logging.error("Row %d has invalid quantities: %s", row_number, e)
+                    reasons.append("Bad quantities")
                 else:
-                    continue
+                    if committed != 0:
+                        reasons.append("Committed not 0")
+                    if available < 0:
+                        reasons.append("Available negative")
+                    if on_hand != available + committed + unavailable:
+                        reasons.append("On Hand incorrect")
 
-
-                if reason is not None:
+                if reasons:
                     output_row = [row[InventoryColumns.TITLE],
                                   row[InventoryColumns.OPTION1_VALUE],
                                   row[InventoryColumns.SKU],
@@ -138,15 +140,18 @@ def validate_inventory(input_file: str, output_file: str) -> bool:
                                   row[InventoryColumns.COMMITTED],
                                   row[InventoryColumns.AVAILABLE],
                                   row[InventoryColumns.ON_HAND_CURRENT],
-                                  reason]
+                                  ";".join(reasons)]
                     writer.writerow(output_row)
+                    num_failure_rows += 1
 
         # Move the temporary file to the output file
         os.replace(temporary_path, output_path)
 
-        return True
+        if num_failure_rows > 0:
+            logging.error("Inventory validation failed: %d rows failed checks", num_failure_rows)
+        return num_failure_rows == 0
 
-    except (OSError, csv.Error, StopIteration, FileNotFoundError) as e:
+    except (OSError, csv.Error, StopIteration) as e:
         logging.error("Inventory validation failed: %s", e)
         return False
 
