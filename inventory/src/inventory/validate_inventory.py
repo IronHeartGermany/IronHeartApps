@@ -48,9 +48,9 @@ def cli(input_file, output_file):
     logging.basicConfig(level=logging.INFO)
 
     if validate_inventory(input_file, output_file):
-        logging.info("Validation successful")
+        logging.info("Inventory validation successful")
     else:
-        logging.critical("Validation failed")
+        logging.critical("Inventory validation failed")
         sys.exit(1)
 
 def validate_inventory(input_file: str, output_file: str) -> bool:

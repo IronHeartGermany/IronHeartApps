@@ -8,6 +8,7 @@ version = "0.1.0"
 test = "python -m pytest"
 lint = "ruff check ."
 validate-inventory = "python -m inventory.validate_inventory"
+validate-cohub = "python -m inventory.validate_cohub"
 
 [dependencies]
 python = "3.12.*"

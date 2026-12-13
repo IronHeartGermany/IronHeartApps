@@ -2,7 +2,12 @@
 Utilities for CSV files
 """
 
+import csv
 import logging
+
+from .columns import (InputSource,
+                      InventoryColumns, inventory_header_map,
+                      CohubColumns, cohub_header_map)
 
 def validate_header(header: list[str], header_columns, header_map) -> bool:
     """ Validate the header in the CSV file """
@@ -40,3 +45,86 @@ def validate_row(row_number: int, header_length: int, row: list[str]):
         return False
 
     return True
+
+
+def get_quantity_dict(input_source: InputSource,
+                      input_file: str) -> dict[tuple[str, str, str], int] | None:
+    """ Get a dictionary from (title, sku, item_options) to quantity """
+
+    if input_source == InputSource.COHUB:
+        input_source_name = "CoHub"
+        columns = CohubColumns
+        header_map = cohub_header_map
+        column_on_hand = CohubColumns.PREVIOUS_QUANTITY
+        column_title = CohubColumns.ITEM_NAME
+        column_sku = CohubColumns.SKU
+    else:
+        input_source_name = "Shopify"
+        columns = InventoryColumns
+        header_map = inventory_header_map
+        column_on_hand = InventoryColumns.ON_HAND_CURRENT
+        column_title = InventoryColumns.TITLE
+        column_sku = InventoryColumns.SKU
+
+    try:
+        with open(input_file, 'r', encoding='utf-8', newline="") as f_input:
+            reader = csv.reader(f_input, strict=True)
+
+            # Get and validate header
+            try:
+                header = next(reader)
+            except StopIteration as e:
+                logging.error("Error getting %s header: %s", input_source_name, e)
+                return None
+
+            if not validate_header(header, columns, header_map):
+                logging.error("%s header validation failed", input_source_name)
+                return None
+
+            # Loop over rows and build dictionary
+            quantity_dict = {}
+            for row_number, row in enumerate(reader, start=2):
+                if not validate_row(row_number, len(header), row):
+                    logging.error("%s row validation failed for row %d",
+                                  input_source_name,
+                                  row_number)
+                    return None
+
+                if input_source == InputSource.SHOPIFY:
+                    if row[InventoryColumns.LOCATION] != 'Hamburg Store IH Germany':
+                        continue
+                    if row[InventoryColumns.AVAILABLE] == 'not stocked':
+                        continue
+
+                try:
+                    on_hand_quantity = int(row[column_on_hand])
+                except ValueError as e:
+                    logging.error("%s row %d has invalid on-hand quantity (%s): %s",
+                                  input_source_name, row_number, row[column_on_hand], e)
+                    return None
+                title = row[column_title]
+                sku = row[column_sku]
+
+                if input_source == InputSource.SHOPIFY:
+                    option_1_name = row[InventoryColumns.OPTION1_NAME]
+                    option_1_value = row[InventoryColumns.OPTION1_VALUE]
+                    item_options = (option_1_name + ': ' +
+                                    option_1_value if option_1_name != 'Title' and
+                                    option_1_value != 'Default Title'
+                                    else '')
+                else:
+                    item_options = row[CohubColumns.ITEM_OPTIONS]
+
+                key = (title, sku, item_options)
+                if key in quantity_dict:
+                    logging.error("Key %s is duplicated in %s quantity dictionary",
+                                  key,
+                                  input_source_name)
+                    return None
+                quantity_dict[key] = on_hand_quantity
+
+    except FileNotFoundError as e:
+        logging.error("Cannot open %s input file %s: %s", input_source_name, input_file, e)
+        return None
+
+    return quantity_dict
