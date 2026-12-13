@@ -55,7 +55,11 @@ def validate_cohub(input_file_cohub: str, input_file_shopify: str, output_file: 
         return False
 
     if Path(input_file_cohub).resolve() == Path(output_file).resolve():
-        logging.error("Input and output files identical: %s", input_file_cohub)
+        logging.error("CoHub input and output files identical: %s", input_file_cohub)
+        return False
+
+    if Path(input_file_shopify).resolve() == Path(output_file).resolve():
+        logging.error("Shopify input and output files identical: %s", input_file_shopify)
         return False
 
     # Get the mapping for shopify quantities
@@ -98,16 +102,24 @@ def validate_cohub(input_file_cohub: str, input_file_shopify: str, output_file: 
 
             # Write output rows
             for key, cohub_value in cohub_quantity_dict.items():
-                if key in shopify_quantity_dict and shopify_quantity_dict[key] != cohub_value:
-                    quantity_comparison_row = []
-                    quantity_comparison_row.append(key[0])
-                    quantity_comparison_row.append(key[1])
-                    quantity_comparison_row.append(key[2].replace('Fabre:',
-                                                                  'Color:').replace('Größe:',
-                                                                                    'Size:'))
-                    quantity_comparison_row.append(cohub_value)
-                    quantity_comparison_row.append(shopify_quantity_dict[key])
-                    writer.writerow(quantity_comparison_row)
+                if any(word for word in ("Hemming Service",
+                                         "Gift Card",
+                                         "GESCHENKGUTSCHEIN",
+                                         "Return Shipping") if word in key[1]):
+                    continue
+
+                if key not in shopify_quantity_dict:
+                    logging.warning("Key %s not in Shopify dictionary", key)
+                    continue
+                shopify_value = shopify_quantity_dict[key]
+                if shopify_value != cohub_value:
+                    output_row = [None] * len(QuantityComparison)
+                    output_row[QuantityComparison.SKU] = key[0]
+                    output_row[QuantityComparison.TITLE] = key[1]
+                    output_row[QuantityComparison.OPTION] = key[2]
+                    output_row[QuantityComparison.EXPECTED_QUANTITY_COHUB] = cohub_value
+                    output_row[QuantityComparison.EXPECTED_QUANTITY_SHOPIFY] = shopify_value
+                    writer.writerow(output_row)
                     num_failures += 1
 
         # Move the temporary file to the output file
@@ -119,7 +131,7 @@ def validate_cohub(input_file_cohub: str, input_file_shopify: str, output_file: 
         logging.info("CoHub validation successful")
         return True
 
-    except (OSError, csv.Error, StopIteration) as e:
+    except (OSError, csv.Error) as e:
         logging.error("CoHub validation failed: %s", e)
         return False
 

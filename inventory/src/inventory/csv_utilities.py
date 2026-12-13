@@ -49,7 +49,7 @@ def validate_row(row_number: int, header_length: int, row: list[str]):
 
 def get_quantity_dict(input_source: InputSource,
                       input_file: str) -> dict[tuple[str, str, str], int] | None:
-    """ Get a dictionary from (title, sku, item_options) to quantity """
+    """ Get a dictionary from (sku, title, item_options) to quantity """
 
     if input_source == InputSource.COHUB:
         input_source_name = "CoHub"
@@ -91,9 +91,12 @@ def get_quantity_dict(input_source: InputSource,
                     return None
 
                 if input_source == InputSource.SHOPIFY:
-                    if row[InventoryColumns.LOCATION] != 'Hamburg Store IH Germany':
+                    if row[InventoryColumns.LOCATION] != "Hamburg Store IH Germany":
                         continue
-                    if row[InventoryColumns.AVAILABLE] == 'not stocked':
+                    if row[InventoryColumns.AVAILABLE] == "not stocked":
+                        continue
+                else:
+                    if row[CohubColumns.LOCATION_NAME] != "Hamburg Store IH Germany":
                         continue
 
                 try:
@@ -115,7 +118,7 @@ def get_quantity_dict(input_source: InputSource,
                 else:
                     item_options = row[CohubColumns.ITEM_OPTIONS]
 
-                key = (title, sku, item_options)
+                key = (sku, title, item_options)
                 if key in quantity_dict:
                     logging.error("Key %s is duplicated in %s quantity dictionary",
                                   key,
@@ -123,7 +126,7 @@ def get_quantity_dict(input_source: InputSource,
                     return None
                 quantity_dict[key] = on_hand_quantity
 
-    except FileNotFoundError as e:
+    except (OSError, csv.Error, UnicodeDecodeError) as e:
         logging.error("Cannot open %s input file %s: %s", input_source_name, input_file, e)
         return None
 
