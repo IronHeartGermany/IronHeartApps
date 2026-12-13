@@ -7,7 +7,7 @@ from pathlib import Path
 
 from inventory.validate_inventory import validate_inventory
 
-TEST_DATA = Path(__file__).parent.parent / "data" / "test"
+TEST_DATA = Path(__file__).parent.parent / "data" / "test" / "inventory"
 
 
 def read_reasons(output_file: Path) -> list[str]:

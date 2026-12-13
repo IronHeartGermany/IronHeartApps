@@ -21,6 +21,7 @@ from inventory.validate_cohub import validate_cohub
 
 TEST_DATA = Path(__file__).parent.parent / "data" / "test"
 COHUB_DATA = TEST_DATA / "cohub"
+INVENTORY_DATA = TEST_DATA / "inventory"
 SHOPIFY_FILE = COHUB_DATA / "shopify.csv"
 
 KHAKI_TITLE = "IHSH-449-KHA - 8oz Military Work Shirt - Khaki"
@@ -94,7 +95,7 @@ def test_bad_shopify_header(tmp_path):
     """ Test that a Shopify file with the wrong header returns False """
     output_file = tmp_path / "output" / "bad_header_output.csv"
     assert not validate_cohub(COHUB_DATA / "cohub_match.csv",
-                              TEST_DATA / "short_header.csv",
+                              INVENTORY_DATA / "short_header.csv",
                               output_file)
     assert not output_file.exists()
 
