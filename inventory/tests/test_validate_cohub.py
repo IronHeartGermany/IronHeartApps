@@ -16,7 +16,7 @@ import csv
 import shutil
 from pathlib import Path
 
-from inventory.columns import QuantityComparison, quantity_comparison_header
+from inventory.columns import QuantityComparisonColumns, quantity_comparison_header
 from inventory.validate_cohub import validate_cohub
 
 TEST_DATA = Path(__file__).parent.parent / "data" / "test"
@@ -31,7 +31,7 @@ def read_output(output_file: Path) -> list[list[str]]:
     """ Return the rows of the output CSV after checking the header """
     with open(output_file, 'r', encoding='utf-8', newline='') as f:
         rows = list(csv.reader(f))
-    assert rows[0] == [quantity_comparison_header[column] for column in QuantityComparison]
+    assert rows[0] == [quantity_comparison_header[column] for column in QuantityComparisonColumns]
     return rows[1:]
 
 
@@ -50,11 +50,11 @@ def test_quantity_mismatch(tmp_path):
     rows = read_output(output_file)
     assert len(rows) == 1
     row = rows[0]
-    assert row[QuantityComparison.SKU] == "IHSH-449-KHA"
-    assert row[QuantityComparison.TITLE] == KHAKI_TITLE
-    assert row[QuantityComparison.OPTION] == "Size: M"
-    assert row[QuantityComparison.EXPECTED_QUANTITY_COHUB] == "5"
-    assert row[QuantityComparison.EXPECTED_QUANTITY_SHOPIFY] == "2"
+    assert row[QuantityComparisonColumns.SKU] == "IHSH-449-KHA"
+    assert row[QuantityComparisonColumns.TITLE] == KHAKI_TITLE
+    assert row[QuantityComparisonColumns.OPTION] == "Size: M"
+    assert row[QuantityComparisonColumns.EXPECTED_QUANTITY_COHUB] == "5"
+    assert row[QuantityComparisonColumns.EXPECTED_QUANTITY_SHOPIFY] == "2"
 
 
 def test_skipped_rows(tmp_path):

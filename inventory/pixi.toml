@@ -9,6 +9,7 @@ test = "python -m pytest"
 lint = "ruff check ."
 validate-inventory = "python -m inventory.validate_inventory"
 validate-cohub = "python -m inventory.validate_cohub"
+create-report = "python -m inventory.create_report"
 
 [dependencies]
 python = "3.12.*"
