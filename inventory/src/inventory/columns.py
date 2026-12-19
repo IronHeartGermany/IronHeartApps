@@ -101,7 +101,7 @@ cohub_header_map = {
     CohubColumns.SHOPIFY_PRODUCT_ID: "Shopify Product ID",
 }
 
-class QuantityComparison(IntEnum):
+class QuantityComparisonColumns(IntEnum):
     """ The column number for comparing CoHub and Shopify Quantities """
     SKU = 0
     TITLE = 1
@@ -110,9 +110,34 @@ class QuantityComparison(IntEnum):
     EXPECTED_QUANTITY_SHOPIFY = 4
 
 quantity_comparison_header = {
-    QuantityComparison.TITLE: "Title",
-    QuantityComparison.OPTION: "Option",
-    QuantityComparison.SKU: "SKU",
-    QuantityComparison.EXPECTED_QUANTITY_COHUB: "Expected Qty CoHub",
-    QuantityComparison.EXPECTED_QUANTITY_SHOPIFY: "Expected Qty Shopify"
+    QuantityComparisonColumns.TITLE: "Title",
+    QuantityComparisonColumns.OPTION: "Option",
+    QuantityComparisonColumns.SKU: "SKU",
+    QuantityComparisonColumns.EXPECTED_QUANTITY_COHUB: "Expected Qty CoHub",
+    QuantityComparisonColumns.EXPECTED_QUANTITY_SHOPIFY: "Expected Qty Shopify"
+}
+
+class IronHeartColumns(IntEnum):
+    """ The column number for the Iron Heart report given to the Finanzamt """
+    SKU = 0
+    TITLE = 1
+    OPTION = 2
+    EK = 3
+    SOLL_BESTAND = 4
+    IST_BESTAND = 5
+    SOLL_WERT = 6
+    IST_WERT = 7
+    IST_BESTAND_MINUS_SOLL_BESTAND = 8
+
+# Map the Iron Heart report column index to the field name
+iron_heart_header = {
+    IronHeartColumns.SKU: "SKU",
+    IronHeartColumns.TITLE: "Title",
+    IronHeartColumns.OPTION: "Option",
+    IronHeartColumns.EK: "EK (Euro)",
+    IronHeartColumns.SOLL_BESTAND: "Soll Bestand",
+    IronHeartColumns.IST_BESTAND: "Ist Bestand",
+    IronHeartColumns.SOLL_WERT: "Soll Wert (Euro)",
+    IronHeartColumns.IST_WERT: "Ist Wert (Euro)",
+    IronHeartColumns.IST_BESTAND_MINUS_SOLL_BESTAND: "Ist Bestand - Soll Bestand",
 }

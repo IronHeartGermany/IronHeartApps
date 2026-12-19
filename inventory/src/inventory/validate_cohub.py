@@ -23,7 +23,7 @@ import tempfile
 
 import click
 
-from .columns import InputSource, QuantityComparison, quantity_comparison_header
+from .columns import InputSource, QuantityComparisonColumns, quantity_comparison_header
 from . import csv_utilities
 
 @click.command()
@@ -96,7 +96,7 @@ def validate_cohub(input_file_cohub: str, input_file_shopify: str, output_file: 
 
             # Write output header
             output_header = []
-            for column in QuantityComparison:
+            for column in QuantityComparisonColumns:
                 output_header.append(quantity_comparison_header[column])
             writer.writerow(output_header)
 
@@ -113,12 +113,12 @@ def validate_cohub(input_file_cohub: str, input_file_shopify: str, output_file: 
                     continue
                 shopify_value = shopify_quantity_dict[key]
                 if shopify_value != cohub_value:
-                    output_row = [None] * len(QuantityComparison)
-                    output_row[QuantityComparison.SKU] = key[0]
-                    output_row[QuantityComparison.TITLE] = key[1]
-                    output_row[QuantityComparison.OPTION] = key[2]
-                    output_row[QuantityComparison.EXPECTED_QUANTITY_COHUB] = cohub_value
-                    output_row[QuantityComparison.EXPECTED_QUANTITY_SHOPIFY] = shopify_value
+                    output_row = [None] * len(QuantityComparisonColumns)
+                    output_row[QuantityComparisonColumns.SKU] = key[0]
+                    output_row[QuantityComparisonColumns.TITLE] = key[1]
+                    output_row[QuantityComparisonColumns.OPTION] = key[2]
+                    output_row[QuantityComparisonColumns.EXPECTED_QUANTITY_COHUB] = cohub_value
+                    output_row[QuantityComparisonColumns.EXPECTED_QUANTITY_SHOPIFY] = shopify_value
                     writer.writerow(output_row)
                     num_failures += 1
 
