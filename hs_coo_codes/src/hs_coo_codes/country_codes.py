@@ -210,6 +210,20 @@ COUNTRY_CODES: dict[ProductCategory, CategoryCodes] = {
               "or more cotton (otherwise 6205200090). AU: 6205200010 is not business/formal or "
               "industrial (6205200054 / 6205200009)",
     ),
+    ProductCategory.COTTON_SHIRT_BLEND: CategoryCodes(
+        description="Cotton shirt, single colour, less than 85% cotton (cotton/Cordura nylon)",
+        codes={
+            Country.US: "6205202067",
+            Country.GB: "6205200090",
+            Country.CH: "62052000",
+            Country.NO: "62052000",
+            Country.CA: "6205200090",
+            Country.AU: "6205200010",
+        },
+        notes="Of cotton because cotton is the chief fibre (70%). CA: 6205200090 other shirts, "
+              "because 6205200010 needs 85% or more cotton; same duty (17%, Free from Japan). "
+              "Other countries as COTTON_SHIRT_SINGLE_COLOR",
+    ),
     ProductCategory.COTTON_SHIRT_SINGLE_COLOR: CategoryCodes(
         description="Cotton shirt, single colour",
         codes={

@@ -22,6 +22,7 @@ class ProductCategory(Enum):
     COTTON_SHIRT_CHAMBRAY = auto()
     COTTON_SHIRT_DENIM = auto()
     COTTON_SHIRT_MULTI_COLOR = auto()
+    COTTON_SHIRT_BLEND = auto()
     COTTON_SHIRT_SINGLE_COLOR = auto()
     COTTON_SHIRT_CORDUROY = auto()
     WOOL_SHIRT = auto()

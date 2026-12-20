@@ -177,6 +177,9 @@ IH_CASES = [
      ProductCategory.COTTON_SHIRT_DENIM),
     ("IHSH-216-NAV", "IHSH-216-NAV - Heavy Moleskin CPO Shirt - Navy",
      ProductCategory.COTTON_SHIRT_SINGLE_COLOR),
+    # A cotton/Cordura blend is a cotton shirt, but under 85% cotton
+    ("IHSH-478-GRN", "IHSH-478-GRN - SS27 - 7oz Cordura® Short Sleeved Shirt - Army Green",
+     ProductCategory.COTTON_SHIRT_BLEND),
     ("IHSH-464-WHT", "IHSH-464-WHT - FW26 - Leather Western Shirt - White",
      ProductCategory.LEATHER_SHIRT),
     # Indigo pique has yarns of different colours; the indigo waffle has one colour
@@ -198,6 +201,9 @@ IH_CASES = [
      ProductCategory.COTTON_SWEATSHIRT),
     ("IHSW-50-BLK", "IHSW-50-BLK - Ultra Heavy Cotton Fleece Printed Sweat Shorts – Black",
      ProductCategory.COTTON_SHORTS_KNITTED),
+    # Short sleeves, but brushed fleece with a ribbed hem: a sweatshirt, not a T-shirt
+    ("IHSW-87-GRY", "IHSW-87-GRY - SS27 - 11oz Short Sleeved Sweater - Heather Grey",
+     ProductCategory.COTTON_SWEATSHIRT),
     # Tees
     ("IHT-1610-WHT", "IHT-1610-WHT - 6.5oz Loopwheel Crew Neck T-Shirt (Short)- White",
      ProductCategory.COTTON_T_SHIRT),

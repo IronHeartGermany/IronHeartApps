@@ -249,6 +249,9 @@ def _get_hs_ih_patches(sku: str, _: str) -> None | ProductCategory:
 def _get_hs_ih_shirts(sku: str, title: str) -> None | ProductCategory:
     """Get the US HTS Codes for IH Shirts"""
     if sku.startswith(StartSKU.IH_SHIRTS + "-"):
+        # 70% cotton / 30% Cordura nylon canvas: under 85% cotton, which matters in Canada
+        if "cordura" in title:
+            return ProductCategory.COTTON_SHIRT_BLEND
         if any(word in title for word in ("uhf", "flannel", "check")) and "madras" not in title:
             return ProductCategory.COTTON_SHIRT_FLANNEL
         if any(word in title for word in ("chambray", "summer shirt")):
@@ -310,8 +313,11 @@ def _get_hs_ih_sneakers(sku: str, title: str) -> None | ProductCategory:
 def _get_hs_ih_sweats(sku: str, title: str) -> None | ProductCategory:
     """Get the US HTS Codes for IH Sweats"""
     if sku.startswith(StartSKU.IH_SWEATS + "-"):
+        # The short sleeved sweater is brushed fleece with a ribbed hem: a sweatshirt, because
+        # T-shirts of heading 6109 cannot be napped
         if any(word in title for word in ("hoodie", "crew neck sweat", "award sweater",
-                                          "zip up sweater", "sweater jacket")):
+                                          "zip up sweater", "sweater jacket",
+                                          "short sleeved sweater")):
             return ProductCategory.COTTON_SWEATSHIRT
         if "sweat shorts" in title:
             return ProductCategory.COTTON_SHORTS_KNITTED
