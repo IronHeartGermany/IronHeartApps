@@ -8,6 +8,7 @@ directly from the Shopify Inventory.  In 2026, a CoHub bug required us to do thi
 """
 
 import csv
+import decimal
 import logging
 import os
 from pathlib import Path
@@ -65,7 +66,7 @@ def create_report(input_file_cohub: str, input_file_shopify: str, output_file: s
     # Write the output CSV
     output_path = Path(output_file)
     temporary_path = None
-    num_failures = 0
+
     try:
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -96,9 +97,6 @@ def create_report(input_file_cohub: str, input_file_shopify: str, output_file: s
                 logging.error("Header validation failed")
                 return False
 
-            temporary_path = Path(f_output.name)
-            writer = csv.writer(f_output)
-
             # Write output header
             output_header = []
             for column in IronHeartColumns:
@@ -114,6 +112,10 @@ def create_report(input_file_cohub: str, input_file_shopify: str, output_file: s
                 sku = row[CohubColumns.SKU]
                 title = row[CohubColumns.ITEM_NAME]
                 item_options = row[CohubColumns.ITEM_OPTIONS]
+                location = row[CohubColumns.LOCATION_NAME]
+
+                if "Hamburg Store IH Germany" != location:
+                    continue
 
                 key = (sku, title, item_options)
 
@@ -123,41 +125,48 @@ def create_report(input_file_cohub: str, input_file_shopify: str, output_file: s
                                          "Return Shipping") if word in key[1]):
                     continue
 
-                if key not in shopify_quantity_dict:
-                    logging.warning("Key '%s' not in Shopify dictionary for row %d",
-                                    key, row_number)
-                    shopify_expected_quantity = row[CohubColumns.PREVIOUS_QUANTITY]
-                else:
-                    shopify_expected_quantity = shopify_quantity_dict[key]
+                try:
+                    if key not in shopify_quantity_dict:
+                        logging.error("Key '%s' not in Shopify dictionary for row %d",
+                                      key, row_number)
+                        # TODO: Decide what to do here
+                        #return False
+                        shopify_expected_quantity = int(row[CohubColumns.PREVIOUS_QUANTITY])
+                    else:
+                        shopify_expected_quantity = int(shopify_quantity_dict[key])
 
-                # Sanity checks
-                difference = row[CohubColumns.DIFFERENCE]
-                previous_quantity = row[CohubColumns.PREVIOUS_QUANTITY]
-                counted_quantity = row[CohubColumns.COUNTED_QUANTITY]
-                item_cost = row[CohubColumns.ITEM_COST]
-                value_difference = row[CohubColumns.VALUE_DIFFERENCE]
+                    # Sanity checks
+                    difference = int(row[CohubColumns.DIFFERENCE])
+                    previous_quantity = int(row[CohubColumns.PREVIOUS_QUANTITY])
+                    counted_quantity = int(row[CohubColumns.COUNTED_QUANTITY])
+                    item_cost = decimal.Decimal(row[CohubColumns.ITEM_COST])
+                    value_difference = decimal.Decimal(row[CohubColumns.VALUE_DIFFERENCE])
 
-                if int(difference) != int(counted_quantity) - int(previous_quantity):
-                    logging.error("Difference (%s) != counted qty (%s) - previous qty (%s) for row %d",
+                except ValueError as e:
+                    logging.error("Could not parse value: %s", e)
+                    return False
+
+                if difference != counted_quantity - previous_quantity:
+                    logging.error("Difference (%s) != previous qty (%s) - counted qty (%s) for row %d",
                                   difference, previous_quantity, counted_quantity, row_number)
-                    #return False
+                    return False
 
-                if abs(int(difference) * float(item_cost) - float(value_difference)) > 0.01:
+                if abs(difference * item_cost - value_difference) > decimal.Decimal("0.01"):
                     logging.error("Value difference (%s) != difference (%s) * item cost (%s) for row %d",
                                   value_difference, difference, item_cost, row_number)
                     return False
 
                 # Fill in output row
-                output_row = [None] * len(CohubColumns)
+                output_row = [None] * len(IronHeartColumns)
                 output_row[IronHeartColumns.SKU] = sku
                 output_row[IronHeartColumns.TITLE] = title
                 output_row[IronHeartColumns.OPTION] = item_options
-                output_row[IronHeartColumns.EK] = item_cost
+                output_row[IronHeartColumns.EK] = f'{item_cost:.2f}'
                 output_row[IronHeartColumns.SOLL_BESTAND] = shopify_expected_quantity
                 output_row[IronHeartColumns.IST_BESTAND] = counted_quantity
-                output_row[IronHeartColumns.SOLL_WERT] = f'{round(int(shopify_expected_quantity) * float(item_cost), 2):.2f}'
-                output_row[IronHeartColumns.IST_WERT] = f'{round(int(counted_quantity) * float(item_cost), 2):.2f}'
-                output_row[IronHeartColumns.IST_BESTAND_MINUS_SOLL_BESTAND] = str(int(counted_quantity) - int(shopify_expected_quantity))
+                output_row[IronHeartColumns.SOLL_WERT] = f'{shopify_expected_quantity * item_cost:.2f}'
+                output_row[IronHeartColumns.IST_WERT] = f'{counted_quantity * item_cost:.2f}'
+                output_row[IronHeartColumns.IST_BESTAND_MINUS_SOLL_BESTAND] = str(counted_quantity - shopify_expected_quantity)
 
                 writer.writerow(output_row)
 
